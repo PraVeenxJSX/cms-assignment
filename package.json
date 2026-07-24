@@ -1,0 +1,29 @@
+{
+  "name": "cms-assignment",
+  "version": "1.0.0",
+  "description": "Production-ready CMS with React, Express, MongoDB, and Docker",
+  "private": true,
+  "scripts": {
+    "dev": "echo \"Start services individually: cd backend && npm run dev, cd admin-frontend && npm run dev, cd public-frontend && npm run dev\"",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "test": "echo \"Run tests in each subdirectory\""
+  },
+  "keywords": [
+    "cms",
+    "react",
+    "express",
+    "mongodb",
+    "docker",
+    "content-management",
+    "headless-cms"
+  ],
+  "author": "",
+  "license": "ISC",
+  "workspaces": [
+    "backend",
+    "admin-frontend",
+    "public-frontend"
+  ]
+}

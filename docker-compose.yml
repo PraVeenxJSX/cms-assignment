@@ -1,0 +1,50 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cms-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=24h
+      - ADMIN_FRONTEND_URL=http://localhost:3001
+      - PUBLIC_FRONTEND_URL=http://localhost:3000
+    networks:
+      - cms-network
+
+  admin-frontend:
+    build:
+      context: ./admin-frontend
+      dockerfile: Dockerfile
+    container_name: cms-admin
+    ports:
+      - "3001:80"
+    environment:
+      - VITE_API_URL=http://localhost:5000/api/v1
+    depends_on:
+      - backend
+    networks:
+      - cms-network
+
+  public-frontend:
+    build:
+      context: ./public-frontend
+      dockerfile: Dockerfile
+    container_name: cms-public
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_URL=http://localhost:5000/api/v1
+    depends_on:
+      - backend
+    networks:
+      - cms-network
+
+networks:
+  cms-network:
+    driver: bridge
